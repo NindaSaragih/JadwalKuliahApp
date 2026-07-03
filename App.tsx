@@ -1,20 +1,36 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import {
+  ScrollView,
+  SafeAreaView,
+  StyleSheet,
+  Dimensions,
+} from "react-native";
+
+import RingkasanScreen from "./screens/RingkasanScreen.js";
+import PertemuanScreen from "./screens/PertemuanScreen.js";
+import JadwalScreen from "./screens/JadwalScreen.js";
+
+const { width } = Dimensions.get("window");
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView style={styles.container}>
+      <ScrollView
+        horizontal={true}
+        pagingEnabled={true}
+        showsHorizontalScrollIndicator={false}
+      >
+        <RingkasanScreen width={width} />
+        <PertemuanScreen width={width} />
+        <JadwalScreen width={width} />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#EAF4FF",
   },
 });
