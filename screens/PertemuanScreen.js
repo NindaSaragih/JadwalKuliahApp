@@ -2,12 +2,13 @@ import React from "react";
 import { FlatList, View, Text, StyleSheet } from "react-native";
 import { pertemuan } from "../data/matkul";
 
-export default function PertemuanScreen({ width }) {
+export default function PertemuanScreen() {
   return (
-    <View style={{ width, padding: 20 }}>
+    <View style={styles.container}>
       <FlatList
         data={pertemuan}
         keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.listContent}
         ListHeaderComponent={
           <Text style={styles.header}>Daftar Pertemuan</Text>
         }
@@ -16,9 +17,9 @@ export default function PertemuanScreen({ width }) {
         renderItem={({ item }) => (
           <View style={styles.card}>
             <Text style={styles.nama}>{item.matkul}</Text>
-            <Text>Pertemuan: {item.pertemuan}</Text>
-            <Text>{item.topik}</Text>
-            <Text>{item.tanggal}</Text>
+            <Text style={styles.text}>Pertemuan: {item.pertemuan}</Text>
+            <Text style={styles.text}>{item.topik}</Text>
+            <Text style={styles.text}>{item.tanggal}</Text>
           </View>
         )}
       />
@@ -27,21 +28,36 @@ export default function PertemuanScreen({ width }) {
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#EAF4FF",
+    padding: 20,
+  },
+  listContent: {
+    paddingBottom: 40,
+  },
   header: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "bold",
-    color: "#1565C0",
-    marginBottom: 20
+    color: "#0D47A1",
+    marginBottom: 20,
   },
   card: {
     backgroundColor: "#fff",
-    padding: 20,
-    borderRadius: 20,
-    elevation: 4
+    padding: 18,
+    borderRadius: 18,
+    elevation: 4,
+    borderLeftWidth: 5,
+    borderLeftColor: "#1565C0",
   },
   nama: {
     fontSize: 17,
     fontWeight: "bold",
-    color: "#0D47A1"
-  }
+    color: "#0D47A1",
+    marginBottom: 4,
+  },
+  text: {
+    color: "#333",
+    marginBottom: 2,
+  },
 });

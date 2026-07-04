@@ -1,44 +1,60 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { mataKuliah } from "../data/matkul";
 
-export default function RingkasanScreen({ width }) {
+export default function RingkasanScreen() {
   return (
-    <View style={[styles.container, { width }]}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+    >
       <Text style={styles.title}>Ringkasan Mata Kuliah</Text>
 
       {mataKuliah.map((item) => (
         <View key={item.id} style={styles.card}>
           <Text style={styles.nama}>{item.nama}</Text>
-          <Text>Kode: {item.kode}</Text>
-          <Text>SKS: {item.sks}</Text>
-          <Text>Dosen: {item.dosen}</Text>
+          <Text style={styles.text}>Kode: {item.kode || "-"}</Text>
+          <Text style={styles.text}>SKS: {item.sks}</Text>
+          <Text style={styles.text}>Kelas: {item.kelas}</Text>
+          <Text style={styles.text}>Dosen: {item.dosen}</Text>
         </View>
       ))}
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    padding: 20
+    flex: 1,
+    backgroundColor: "#EAF4FF",
+  },
+  content: {
+    padding: 20,
+    paddingBottom: 40,
   },
   title: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "bold",
-    color: "#1565C0",
-    marginBottom: 20
+    color: "#0D47A1",
+    marginBottom: 20,
   },
   card: {
-    backgroundColor: "#fff",
-    padding: 20,
-    borderRadius: 20,
+    backgroundColor: "#ffffff",
+    padding: 18,
+    borderRadius: 18,
     marginBottom: 15,
-    elevation: 4
+    elevation: 4,
+    borderLeftWidth: 5,
+    borderLeftColor: "#1565C0",
   },
   nama: {
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: "bold",
-    color: "#0D47A1"
-  }
+    color: "#0D47A1",
+    marginBottom: 6,
+  },
+  text: {
+    color: "#333",
+    marginBottom: 2,
+  },
 });

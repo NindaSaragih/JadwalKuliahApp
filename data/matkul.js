@@ -19,7 +19,7 @@ export const mataKuliah = [
     ruangan: "3C.2.07",
     hari: "Rabu",
     jam: "08:45",
-    dosen: "Panji Rachmat Setiawan"
+    dosen: "Panji Rachmat Setiawan S.Kom., MMSI"
   },
   {
     id: "3",
@@ -30,10 +30,21 @@ export const mataKuliah = [
     ruangan: "3D.3.15",
     hari: "Senin",
     jam: "08:45",
-    dosen: "Ana Yulianti"
+    dosen: "Ana Yulianti ST., M.Kom"
   },
   {
     id: "4",
+    kode: "STI2540165",
+    nama: "Kerja Praktek",
+    sks: 2,
+    kelas: "A",
+    ruangan: "-",
+    hari: "-",
+    jam: "-",
+    dosen: "-"
+  },
+  {
+    id: "5",
     kode: "STI2546141",
     nama: "Pembelajaran Mesin",
     sks: 3,
@@ -41,10 +52,10 @@ export const mataKuliah = [
     ruangan: "3A.1.09",
     hari: "Rabu",
     jam: "10:30",
-    dosen: "Mutia Fadhilla"
+    dosen: "Mutia Fadhilla S.ST., M.Sc"
   },
   {
-    id: "5",
+    id: "6",
     kode: "STI2546142",
     nama: "Pemrograman Mobile",
     sks: 3,
@@ -52,10 +63,10 @@ export const mataKuliah = [
     ruangan: "3A.1.08",
     hari: "Senin",
     jam: "14:45",
-    dosen: "M Rizki Fadhilah"
+    dosen: "M Rizki Fadhilah S.T., M.Eng"
   },
   {
-    id: "6",
+    id: "7",
     kode: "STI2546258",
     nama: "Sensor Jaringan Nirkabel",
     sks: 3,
@@ -66,7 +77,7 @@ export const mataKuliah = [
     dosen: "Dr Evizal ST., M.Eng"
   },
   {
-    id: "7",
+    id: "8",
     kode: "STI2546143",
     nama: "Switching Routing dan Jaringan Nirkabel",
     sks: 3,
@@ -74,7 +85,7 @@ export const mataKuliah = [
     ruangan: "3C.2.08",
     hari: "Rabu",
     jam: "13:00",
-    dosen: "Yudhi Arta"
+    dosen: "Yudhi Arta ST., M.Kom"
   }
 ];
 
